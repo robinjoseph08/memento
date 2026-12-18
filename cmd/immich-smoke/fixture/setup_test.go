@@ -46,7 +46,7 @@ func TestJPEG(t *testing.T) {
 
 func TestSetupUsesAdminOnlyToCreateNonAdminSource(t *testing.T) {
 	t.Parallel()
-	for _, release := range []string{"v3.4.1", "v3.3.6"} {
+	for _, release := range []string{"v4.0.0", "v3.4.1"} {
 		t.Run(release, func(t *testing.T) {
 			t.Parallel()
 			for _, ids := range [][]string{{"asset-1", "asset-2", "asset-3", "asset-4"}, {"asset-1", "asset-3", "asset-2", "asset-4"}} {
@@ -71,9 +71,9 @@ func testSetup(t *testing.T, release string, assetIDs []string) {
 		w.Header().Set("Content-Type", "application/json")
 		switch r.URL.Path {
 		case "/api/server/version":
-			version := `{"major":3,"minor":4,"patch":1,"prerelease":null}`
-			if release == "v3.3.6" {
-				version = `{"major":3,"minor":3,"patch":6,"prerelease":null}`
+			version := `{"major":4,"minor":0,"patch":0,"prerelease":null}`
+			if release == "v3.4.1" {
+				version = `{"major":3,"minor":4,"patch":1,"prerelease":null}`
 			}
 			_, _ = io.WriteString(w, version)
 		case "/api/auth/admin-sign-up":
@@ -240,10 +240,10 @@ func TestSetupRejectsWrongReleaseBeforeWrites(t *testing.T) {
 	for _, test := range []struct {
 		name, expected, response, failure string
 	}{
-		{"wrong default", "v3.4.1", `{"major":3,"minor":3,"patch":6,"prerelease":null}`, "expected stable v3.4.1"},
-		{"wrong explicit", "v3.3.6", `{"major":3,"minor":4,"patch":1,"prerelease":null}`, "expected stable v3.3.6"},
-		{"prerelease", "v3.3.6", `{"major":3,"minor":3,"patch":6,"prerelease":1}`, "expected stable v3.3.6"},
-		{"unsupported despite exact match", "v3.5.0", `{"major":3,"minor":5,"patch":0,"prerelease":null}`, "Import and synchronization require stable Immich"},
+		{"wrong default", "v4.0.0", `{"major":3,"minor":4,"patch":1,"prerelease":null}`, "expected stable v4.0.0"},
+		{"wrong explicit", "v3.4.1", `{"major":4,"minor":0,"patch":0,"prerelease":null}`, "expected stable v3.4.1"},
+		{"prerelease", "v3.4.1", `{"major":3,"minor":4,"patch":1,"prerelease":1}`, "expected stable v3.4.1"},
+		{"unsupported despite exact match", "v4.1.0", `{"major":4,"minor":1,"patch":0,"prerelease":null}`, "Import and synchronization require stable Immich"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()

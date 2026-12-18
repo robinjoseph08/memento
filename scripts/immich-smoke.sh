@@ -3,7 +3,7 @@
 set -euo pipefail
 set +x
 
-release=v3.4.1
+release=v4.0.0
 probe=false
 ml=false
 permission_failure=
@@ -17,14 +17,14 @@ while (( $# )); do
     --probe) probe=true; shift ;;
     --ml) ml=true; shift ;;
     --help|-h)
-      printf 'Usage: mise test:immich [--version vMAJOR.MINOR.PATCH] [--probe] [--ml] [--permission-failure NAME]\nDefault: v3.4.1. --probe bypasses only the test command import policy.\nEvidence is retained in tmp/immich-smoke.*/artifacts.\n'
+      printf 'Usage: mise test:immich [--version vMAJOR.MINOR.PATCH] [--probe] [--ml] [--permission-failure NAME]\nDefault: v4.0.0. --probe bypasses only the test command import policy.\nEvidence is retained in tmp/immich-smoke.*/artifacts.\n'
       exit 0
       ;;
     *) printf 'Unknown argument: %s\n' "$1" >&2; exit 1 ;;
   esac
 done
 [[ $release =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
-  printf 'Version must be an exact stable tag such as v3.4.1\n' >&2; exit 1;
+  printf 'Version must be an exact stable tag such as v4.0.0\n' >&2; exit 1;
 }
 [[ -z $permission_failure || $permission_failure =~ ^[a-z]+\.[a-z]+$ ]] || {
   printf 'Permission must be a name such as asset.read\n' >&2; exit 1;
@@ -108,8 +108,8 @@ actual=$(shasum -a 256 "$work/compose.yaml")
 printf '%s  compose.yaml\n' "${actual%% *}" > "$artifacts/checksums.txt"
 # Checksums of the official assets, not of our override or interpolated config.
 case "$release" in
+  v4.0.0) expected=2ecc6a72ba1f8fd0ee58b5fa3dd6441d4e3f327442081e9a409459d811bd1565 ;;
   v3.4.1) expected=1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564 ;;
-  v3.3.6) expected=2601c893aa3217d3c0c7284c23aaa1699aac75b533c84c0315fd16b7889fd552 ;;
   *) expected= ;;
 esac
 if [[ -n $expected ]]; then

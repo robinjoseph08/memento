@@ -8,6 +8,7 @@ import (
 	"flag"
 	"fmt"
 	"image"
+	_ "image/jpeg" // Person thumbnails are JPEG before Immich 4.
 	"io"
 	"net/http"
 	"os"
@@ -29,6 +30,7 @@ import (
 	"github.com/robinjoseph08/memento/pkg/publishing"
 	"github.com/robinjoseph08/memento/pkg/testdb"
 	"github.com/uptrace/bun"
+	_ "golang.org/x/image/webp" // Immich 4 encodes person thumbnails in the thumbnail format, WebP by default.
 )
 
 type options struct {
@@ -49,7 +51,7 @@ func parseOptions(args []string) (options, error) {
 		return o, err
 	}
 	if flags.NArg() != 0 || !regexp.MustCompile(`^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$`).MatchString(o.Release) {
-		return o, fmt.Errorf("version must be an exact stable tag such as v3.4.1")
+		return o, fmt.Errorf("version must be an exact stable tag such as v4.0.0")
 	}
 	return o, nil
 }
@@ -464,7 +466,11 @@ func waitForPerson(ctx context.Context, source *immich.Client, expected fixture.
 		if err == nil {
 			return nil
 		}
-		lastErr = err
+		// A request cut off by the deadline says nothing about Immich, so keep
+		// the previous attempt's result as the diagnostic.
+		if ctx.Err() == nil || lastErr == nil {
+			lastErr = err
+		}
 		timer := time.NewTimer(time.Second)
 		select {
 		case <-ctx.Done():

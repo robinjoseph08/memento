@@ -175,11 +175,11 @@ func (f *immichFixture) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	switch {
 	case r.URL.Path == "/api/server/version":
-		minor := 4
+		minor := 0
 		if state.Unsupported {
-			minor = 5
+			minor = 1
 		}
-		if err := json.NewEncoder(w).Encode(map[string]any{"major": 3, "minor": minor, "patch": 0, "prerelease": nil}); err != nil {
+		if err := json.NewEncoder(w).Encode(map[string]any{"major": 4, "minor": minor, "patch": 0, "prerelease": nil}); err != nil {
 			return
 		}
 	case r.URL.Path == "/api/users/me":
