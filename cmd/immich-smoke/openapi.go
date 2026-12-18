@@ -21,7 +21,8 @@ type apiSchema struct {
 
 // schemaType reads OpenAPI 3.0's "type": "string" and 3.1's nullable
 // "type": ["string", "null"] as the non-null wire type. Null alone reads as
-// "null", so an anyOf member that only allows null can be skipped.
+// "null", so an anyOf member that only allows null can be skipped. Any other
+// combination reads as its types joined by "|", which matches no requirement.
 type schemaType string
 
 func (t *schemaType) UnmarshalJSON(data []byte) error {
@@ -34,11 +35,10 @@ func (t *schemaType) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &types); err != nil {
 		return err
 	}
-	types = slices.DeleteFunc(types, func(name string) bool { return name == "null" })
-	if len(types) != 1 {
-		return fmt.Errorf("unsupported schema type %v", types)
+	if nonNull := slices.DeleteFunc(slices.Clone(types), func(name string) bool { return name == "null" }); len(nonNull) == 1 {
+		types = nonNull
 	}
-	*t = schemaType(types[0])
+	*t = schemaType(strings.Join(types, "|"))
 	return nil
 }
 

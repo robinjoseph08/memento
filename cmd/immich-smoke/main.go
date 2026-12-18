@@ -517,9 +517,12 @@ func checkPersonThumbnail(ctx context.Context, source *immich.Client, id string)
 	if len(data) == 0 || len(data) == 4<<20 || !strings.HasPrefix(thumbnail.ContentType, "image/") || !strings.HasPrefix(http.DetectContentType(data), "image/") {
 		return fmt.Errorf("person thumbnail did not contain an image")
 	}
-	config, _, err := image.DecodeConfig(bytes.NewReader(data))
-	if err != nil || config.Width != 26 || config.Height != 26 {
-		return fmt.Errorf("person thumbnail dimensions differ")
+	config, format, err := image.DecodeConfig(bytes.NewReader(data))
+	if err != nil {
+		return fmt.Errorf("person thumbnail could not be decoded as %s", thumbnail.ContentType)
+	}
+	if config.Width != 26 || config.Height != 26 {
+		return fmt.Errorf("person thumbnail dimensions differ: %s is %dx%d", format, config.Width, config.Height)
 	}
 	return nil
 }

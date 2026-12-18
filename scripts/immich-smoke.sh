@@ -109,7 +109,7 @@ printf '%s  compose.yaml\n' "${actual%% *}" > "$artifacts/checksums.txt"
 # Checksums of the official assets, not of our override or interpolated config.
 case "$release" in
   v4.0.0) expected=2ecc6a72ba1f8fd0ee58b5fa3dd6441d4e3f327442081e9a409459d811bd1565 ;;
-  v3.4.1) expected=1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564 ;;
+  v3.4.3) expected=1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564 ;;
   *) expected= ;;
 esac
 if [[ -n $expected ]]; then

@@ -329,8 +329,12 @@ releases newer than the latest tested minor, still report their detected
 version during setup, but Memento blocks new imports and synchronization and
 shows a warning. Safe existing reads remain available when the source APIs
 work. The [release smoke test](#smoke-test-a-real-immich-release) tests v4.0.0
-and v3.4.1; this is not a claim that every patch in those minors has been
+and v3.4.3; this is not a claim that every patch in those minors has been
 certified.
+
+Keep Immich's thumbnail and preview image formats at WebP or JPEG. Memento
+cannot serve JPEG XL, so photos and person avatars stop loading if either is
+set to it.
 
 The API key from [step 2](#2-create-the-immich-api-key) needs only read
 permissions. `album.read` and `asset.read` list albums and their assets. The
@@ -809,7 +813,7 @@ and Worker behavior. To run it locally against a disposable PostgreSQL 14:
 
 ```sh
 mise test:immich                         # pinned current release
-mise test:immich --version v3.4.1         # pinned previous minor
+mise test:immich --version v3.4.3         # pinned previous minor
 mise test:immich --version vX.Y.Z --probe # a new release outside the declared range
 ```
 
@@ -819,7 +823,7 @@ Docker memory for Immich and two PostgreSQL containers. The default release is
 v4.0.0. `--version` accepts an exact stable tag, not a floating tag or prerelease.
 The script downloads the official Compose file and tagged image into a uniquely
 named disposable project. Official Compose SHA-256 checks are pinned for
-v4.0.0 and v3.4.1. Other exact releases can be tried without a pinned Compose
+v4.0.0 and v3.4.3. Other exact releases can be tried without a pinned Compose
 checksum. Running container image IDs and registry digests are recorded, rather
 than assuming a tag still resolves to the same image.
 The fixture checks the actual API version against the requested tag before writes.
@@ -872,7 +876,7 @@ fixture/reset command; each invocation creates new users, media, and databases.
 For an intentional permission failure or the separate slower recognition check:
 
 ```sh
-mise test:immich --version v3.4.1 --permission-failure asset.download
+mise test:immich --version v3.4.3 --permission-failure asset.download
 mise test:immich --ml
 ```
 
@@ -885,7 +889,7 @@ without checking model-specific identity, geometry, scores, or clustering. Budge
 ### Maintain the compatibility declaration
 
 Memento tests the two most recent stable Immich minors, with no exceptions.
-Each minor is represented by its latest patch: v4.0.0 and v3.4.1. The gate
+Each minor is represented by its latest patch: v4.0.0 and v3.4.3. The gate
 allows every release from 3.0 up to the newest tested minor, so older
 installations keep importing without being tested. When Immich ships a new
 minor, the tested pair moves up by one and the gate's upper bound follows.

@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ${{ fromJSON((inputs.full_matrix || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["v4.0.0", "v3.4.1"]' || '["v4.0.0"]') }}
+        version: ${{ fromJSON((inputs.full_matrix || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["v4.0.0", "v3.4.3"]' || '["v4.0.0"]') }}
     steps:
       - uses: actions/checkout@v7
         with:

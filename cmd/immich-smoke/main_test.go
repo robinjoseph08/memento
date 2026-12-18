@@ -20,15 +20,15 @@ func TestParseRelease(t *testing.T) {
 		want string
 	}{
 		{name: "default", want: "v4.0.0"},
-		{name: "previous minor", args: []string{"--version", "v3.4.1"}, want: "v3.4.1"},
+		{name: "previous minor", args: []string{"--version", "v3.4.3"}, want: "v3.4.3"},
 		{name: "floating", args: []string{"--version", "release"}},
 		{name: "missing value", args: []string{"--version"}},
 		{name: "empty", args: []string{"--version", ""}},
 		{name: "prerelease", args: []string{"--version", "v3.4.0-rc.1"}},
 		{name: "build metadata", args: []string{"--version", "v3.4.0+build"}},
 		{name: "leading zero", args: []string{"--version", "v3.01.0"}},
-		{name: "positional", args: []string{"v3.4.1"}},
-		{name: "unknown flag", args: []string{"--release", "v3.4.1"}},
+		{name: "positional", args: []string{"v3.4.3"}},
+		{name: "unknown flag", args: []string{"--release", "v3.4.3"}},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()

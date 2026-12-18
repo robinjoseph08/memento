@@ -20,9 +20,9 @@ func TestOpenAPIPreflight(t *testing.T) {
 	for _, tc := range []struct{ name, release, from, to, failure string }{
 		{name: "official contract"},
 		{name: "official 3.1 contract", release: "v4.0.0"},
-		{name: "3.1 nullable type changed", release: "v4.0.0", from: `"duration": {\n            "maximum": 2147483647,\n            "minimum": 0,\n            "type": [\n              "integer",`, to: `"duration": {\n            "maximum": 2147483647,\n            "minimum": 0,\n            "type": [\n              "string",`, failure: "duration"},
-		{name: "3.1 nullable reference replaced", release: "v4.0.0", from: `"$ref": "#/components/schemas/AssetStackResponseDto"\n              },\n              {\n                "type": "null"`, to: `"type": "string"\n              },\n              {\n                "type": "null"`, failure: "stack"},
-		{name: "3.1 field removed", release: "v4.0.0", from: `"localDateTime": {`, to: `"renamedLocalDateTime": {`, failure: "localDateTime"},
+		{name: "3.1 nullable type changed", release: "v4.0.0", from: `"duration": {\n            "type": ["integer", "null"]`, to: `"duration": {\n            "type": ["string", "null"]`, failure: "duration"},
+		{name: "3.1 ambiguous type", release: "v4.0.0", from: `"duration": {\n            "type": ["integer", "null"]`, to: `"duration": {\n            "type": ["integer", "string"]`, failure: "duration requires integer, got integer|string"},
+		{name: "3.1 nullable reference replaced", release: "v4.0.0", from: `"$ref": "#/components/schemas/AssetStackResponseDto"`, to: `"type": "string"`, failure: "stack"},
 		{name: "response replaced", from: `"$ref": "#/components/schemas/ServerVersionResponseDto"`, to: `"$ref": "#/components/schemas/AlbumResponseDto"`, failure: "/server/version"},
 		{name: "endpoint removed", from: `"/faces":`, to: `"/faces-removed":`, failure: "/faces"},
 		{name: "field removed", from: `"localDateTime": {`, to: `"renamedLocalDateTime": {`, failure: "localDateTime"},

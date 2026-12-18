@@ -48,7 +48,7 @@ func TestSmokeScriptSelection(t *testing.T) {
 		phase                  string
 	}{
 		{name: "default", release: "v4.0.0"},
-		{name: "previous minor", release: "v3.4.1", args: []string{"--version", "v3.4.1"}},
+		{name: "previous minor", release: "v3.4.3", args: []string{"--version", "v3.4.3"}},
 		{name: "unpinned patch", release: "v3.2.5", args: []string{"--version", "v3.2.5"}},
 		{name: "floating", args: []string{"--version", "release"}, failure: "exact stable tag"},
 		{name: "prerelease", args: []string{"--version", "v3.4.0-rc.1"}, failure: "exact stable tag"},
@@ -61,7 +61,7 @@ func TestSmokeScriptSelection(t *testing.T) {
 		{name: "image pull exhausted", release: "v4.0.0", pullFailures: 3, failure: "toomanyrequests", phase: "pull"},
 		{name: "missing", args: []string{"--version"}, failure: "Missing value"},
 		{name: "unknown", args: []string{"--other"}, failure: "Unknown argument"},
-		{name: "checksum", release: "v3.4.1", args: []string{"--version", "v3.4.1"}, badChecksum: true, failure: "checksum mismatch"},
+		{name: "checksum", release: "v3.4.3", args: []string{"--version", "v3.4.3"}, badChecksum: true, failure: "checksum mismatch"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
@@ -82,7 +82,7 @@ case "${0##*/}" in
   shasum)
     if [[ $SMOKE_TEST_BAD_CHECKSUM == true ]]; then printf 'wrong\n'
     elif [[ $IMMICH_VERSION == v4.0.0 ]]; then printf '2ecc6a72ba1f8fd0ee58b5fa3dd6441d4e3f327442081e9a409459d811bd1565  compose.yaml\n'
-    elif [[ $IMMICH_VERSION == v3.4.1 ]]; then printf '1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564  compose.yaml\n'
+    elif [[ $IMMICH_VERSION == v3.4.3 ]]; then printf '1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564  compose.yaml\n'
     else printf 'unpinned  compose.yaml\n'; fi
     ;;
   docker)
