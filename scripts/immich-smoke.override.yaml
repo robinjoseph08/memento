@@ -14,6 +14,8 @@ services:
       IMMICH_CONFIG_FILE: /smoke-config.json
     volumes:
       - ${SMOKE_WORK_DIR}/immich-config.json:/smoke-config.json:ro
+      # Replaces Immich 4's ./cache bind mount so teardown removes it too.
+      - smoke-cache:/cache
   immich-machine-learning:
     container_name: ${COMPOSE_PROJECT_NAME}-machine-learning
     profiles: [ml]
@@ -58,4 +60,5 @@ services:
 volumes:
   smoke-upload:
   smoke-db:
+  smoke-cache:
   memento-db:

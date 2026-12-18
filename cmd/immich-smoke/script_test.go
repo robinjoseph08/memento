@@ -47,21 +47,21 @@ func TestSmokeScriptSelection(t *testing.T) {
 		pullFailures           int
 		phase                  string
 	}{
-		{name: "default", release: "v3.4.1"},
-		{name: "previous minor", release: "v3.3.6", args: []string{"--version", "v3.3.6"}},
+		{name: "default", release: "v4.0.0"},
+		{name: "previous minor", release: "v3.4.3", args: []string{"--version", "v3.4.3"}},
 		{name: "unpinned patch", release: "v3.2.5", args: []string{"--version", "v3.2.5"}},
 		{name: "floating", args: []string{"--version", "release"}, failure: "exact stable tag"},
 		{name: "prerelease", args: []string{"--version", "v3.4.0-rc.1"}, failure: "exact stable tag"},
 		{name: "leading zero", args: []string{"--version", "v3.03.0"}, failure: "exact stable tag"},
-		{name: "probe", release: "v3.5.0", args: []string{"--version", "v3.5.0", "--probe"}},
-		{name: "ML", release: "v3.4.1", args: []string{"--ml"}},
-		{name: "permission diagnostic", release: "v3.4.1", args: []string{"--permission-failure", "asset.read"}},
-		{name: "failed smoke retains evidence", release: "v3.4.1", goFailure: true, failure: "fixture failed", phase: "test"},
-		{name: "image pull retried", release: "v3.4.1", pullFailures: 2, phase: "complete"},
-		{name: "image pull exhausted", release: "v3.4.1", pullFailures: 3, failure: "toomanyrequests", phase: "pull"},
+		{name: "probe", release: "v4.1.0", args: []string{"--version", "v4.1.0", "--probe"}},
+		{name: "ML", release: "v4.0.0", args: []string{"--ml"}},
+		{name: "permission diagnostic", release: "v4.0.0", args: []string{"--permission-failure", "asset.read"}},
+		{name: "failed smoke retains evidence", release: "v4.0.0", goFailure: true, failure: "fixture failed", phase: "test"},
+		{name: "image pull retried", release: "v4.0.0", pullFailures: 2, phase: "complete"},
+		{name: "image pull exhausted", release: "v4.0.0", pullFailures: 3, failure: "toomanyrequests", phase: "pull"},
 		{name: "missing", args: []string{"--version"}, failure: "Missing value"},
 		{name: "unknown", args: []string{"--other"}, failure: "Unknown argument"},
-		{name: "checksum", release: "v3.3.6", args: []string{"--version", "v3.3.6"}, badChecksum: true, failure: "checksum mismatch"},
+		{name: "checksum", release: "v3.4.3", args: []string{"--version", "v3.4.3"}, badChecksum: true, failure: "checksum mismatch"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
@@ -81,8 +81,8 @@ case "${0##*/}" in
     ;;
   shasum)
     if [[ $SMOKE_TEST_BAD_CHECKSUM == true ]]; then printf 'wrong\n'
-    elif [[ $IMMICH_VERSION == v3.4.1 ]]; then printf '1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564  compose.yaml\n'
-    elif [[ $IMMICH_VERSION == v3.3.6 ]]; then printf '2601c893aa3217d3c0c7284c23aaa1699aac75b533c84c0315fd16b7889fd552  compose.yaml\n'
+    elif [[ $IMMICH_VERSION == v4.0.0 ]]; then printf '2ecc6a72ba1f8fd0ee58b5fa3dd6441d4e3f327442081e9a409459d811bd1565  compose.yaml\n'
+    elif [[ $IMMICH_VERSION == v3.4.3 ]]; then printf '1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564  compose.yaml\n'
     else printf 'unpinned  compose.yaml\n'; fi
     ;;
   docker)

@@ -11,12 +11,37 @@ import (
 
 type apiSchema struct {
 	Ref        string               `json:"$ref"`
-	Type       string               `json:"type"`
+	Type       schemaType           `json:"type"`
 	Properties map[string]apiSchema `json:"properties"`
 	Required   []string             `json:"required"`
 	AllOf      []apiSchema          `json:"allOf"`
+	AnyOf      []apiSchema          `json:"anyOf"`
 	Items      *apiSchema           `json:"items"`
 }
+
+// schemaType reads OpenAPI 3.0's "type": "string" and 3.1's nullable
+// "type": ["string", "null"] as the non-null wire type. Null alone reads as
+// "null", so an anyOf member that only allows null can be skipped. Any other
+// combination reads as its types joined by "|", which matches no requirement.
+type schemaType string
+
+func (t *schemaType) UnmarshalJSON(data []byte) error {
+	var single string
+	if json.Unmarshal(data, &single) == nil {
+		*t = schemaType(single)
+		return nil
+	}
+	var types []string
+	if err := json.Unmarshal(data, &types); err != nil {
+		return err
+	}
+	if nonNull := slices.DeleteFunc(slices.Clone(types), func(name string) bool { return name == "null" }); len(nonNull) == 1 {
+		types = nonNull
+	}
+	*t = schemaType(strings.Join(types, "|"))
+	return nil
+}
+
 type apiOperation struct {
 	Responses map[string]struct {
 		Content map[string]struct {
@@ -97,13 +122,15 @@ func CheckOpenAPI(reader io.Reader, release string) error {
 			return "unresolved"
 		}
 		if s.Type != "" {
-			return s.Type
+			return string(s.Type)
 		}
 		if name, ok := strings.CutPrefix(s.Ref, "#/components/schemas/"); ok {
 			return wireType(doc.Components.Schemas[name], depth+1)
 		}
-		if len(s.AllOf) == 1 {
-			return wireType(s.AllOf[0], depth+1)
+		// 3.0 wraps a nullable reference in allOf; 3.1 offers it beside null in anyOf.
+		members := slices.DeleteFunc(slices.Concat(s.AllOf, s.AnyOf), func(m apiSchema) bool { return m.Type == "null" })
+		if len(members) == 1 {
+			return wireType(members[0], depth+1)
 		}
 		return "missing"
 	}
