@@ -333,8 +333,7 @@ and v3.4.3; this is not a claim that every patch in those minors has been
 certified.
 
 Keep Immich's thumbnail and preview image formats at WebP or JPEG. Memento
-cannot serve JPEG XL, so photos and person avatars stop loading if either is
-set to it.
+cannot display thumbnails, previews, or person avatars generated as JPEG XL.
 
 The API key from [step 2](#2-create-the-immich-api-key) needs only read
 permissions. `album.read` and `asset.read` list albums and their assets. The
