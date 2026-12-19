@@ -81,7 +81,7 @@ case "${0##*/}" in
     ;;
   shasum)
     if [[ $SMOKE_TEST_BAD_CHECKSUM == true ]]; then printf 'wrong\n'
-    elif [[ $IMMICH_VERSION == v4.0.0 ]]; then printf '2ecc6a72ba1f8fd0ee58b5fa3dd6441d4e3f327442081e9a409459d811bd1565  compose.yaml\n'
+    elif [[ $IMMICH_VERSION == v4.0.0 ]]; then printf 'd96e7d9233b5117318b7b63576ad16ea85d92d9b633ffd0c70dad0fb132cd42f  compose.yaml\n'
     elif [[ $IMMICH_VERSION == v3.4.3 ]]; then printf '1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564  compose.yaml\n'
     else printf 'unpinned  compose.yaml\n'; fi
     ;;
