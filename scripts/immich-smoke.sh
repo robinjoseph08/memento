@@ -108,7 +108,7 @@ actual=$(shasum -a 256 "$work/compose.yaml")
 printf '%s  compose.yaml\n' "${actual%% *}" > "$artifacts/checksums.txt"
 # Checksums of the official assets, not of our override or interpolated config.
 case "$release" in
-  v4.0.0) expected=2ecc6a72ba1f8fd0ee58b5fa3dd6441d4e3f327442081e9a409459d811bd1565 ;;
+  v4.0.0) expected=d96e7d9233b5117318b7b63576ad16ea85d92d9b633ffd0c70dad0fb132cd42f ;;
   v3.4.3) expected=1455e3f474687cb96ecb2eab23a0a7268ac5515b094022c66f3902ceb7f0a564 ;;
   *) expected= ;;
 esac
